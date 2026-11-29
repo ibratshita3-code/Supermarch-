@@ -1,0 +1,22 @@
+{
+  "name": "SuperMarché",
+  "short_name": "SuperMarché",
+  "description": "Gestion SKU multi-magasins",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f1f5f9",
+  "theme_color": "#1e40af",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "https://via.placeholder.com/192/1e40af/ffffff?text=SM",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "https://via.placeholder.com/512/1e40af/ffffff?text=SM",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

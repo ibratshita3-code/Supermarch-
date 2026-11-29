@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="theme-color" content="#1e40af">
+<title>SuperMarché</title>
+<link rel="manifest" href="manifest.json">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <h1>🛒 SuperMarché</h1>
+  <nav>
+    <button class="tab active" data-tab="dashboard">📊 Dashboard</button>
+    <button class="tab" data-tab="sku">📦 SKU</button>
+    <button class="tab" data-tab="stock">🏪 Stock</button>
+    <button class="tab" data-tab="vente">💰 Ventes</button>
+    <button class="tab" data-tab="alertes">🚨 Alertes</button>
+  </nav>
+</header>
+
+<main>
+
+  <!-- DASHBOARD -->
+  <section id="dashboard" class="page active">
+    <div class="kpi-row">
+      <div class="kpi"><span id="kpi-sku">0</span><small>SKU</small></div>
+      <div class="kpi"><span id="kpi-stock">0</span><small>Unités en stock</small></div>
+      <div class="kpi"><span id="kpi-ventes">0</span><small>Unités vendues</small></div>
+    </div>
+    <h2>Top 5 SKU vendus</h2>
+    <div id="top-sku" class="chart"></div>
+  </section>
+
+  <!-- SKU -->
+  <section id="sku" class="page">
+    <h2>Ajouter un SKU</h2>
+    <form id="form-sku">
+      <input id="sku-id" placeholder="Code SKU (ex: TSH-BLEU-M)" required>
+      <input id="sku-nom" placeholder="Nom du produit" required>
+      <input id="sku-categorie" placeholder="Catégorie">
+      <input id="sku-securite" type="number" placeholder="Stock sécurité" value="10" required>
+      <button type="submit">➕ Ajouter</button>
+    </form>
+    <h2>Liste des SKU</h2>
+    <div id="liste-sku" class="list"></div>
+  </section>
+
+  <!-- STOCK -->
+  <section id="stock" class="page">
+    <h2>Mettre à jour le stock</h2>
+    <form id="form-stock">
+      <select id="stock-sku" required></select>
+      <input id="stock-magasin" placeholder="Magasin" required>
+      <input id="stock-qte" type="number" placeholder="Quantité" required>
+      <button type="submit">💾 Enregistrer</button>
+    </form>
+    <h2>Stock par SKU</h2>
+    <div id="liste-stock" class="list"></div>
+  </section>
+
+  <!-- VENTES -->
+  <section id="vente" class="page">
+    <h2>Enregistrer une vente</h2>
+    <form id="form-vente">
+      <select id="vente-sku" required></select>
+      <input id="vente-magasin" placeholder="Magasin" required>
+      <input id="vente-qte" type="number" placeholder="Quantité vendue" required>
+      <button type="submit">💰 Vendre</button>
+    </form>
+  </section>
+
+  <!-- ALERTES -->
+  <section id="alertes" class="page">
+    <h2>🚨 Alertes de réapprovisionnement</h2>
+    <div id="liste-alertes" class="list"></div>
+  </section>
+
+</main>
+
+<script src="app.js"></script>
+</body>
+</html>
